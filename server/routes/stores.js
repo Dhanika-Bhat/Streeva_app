@@ -32,7 +32,10 @@ router.get('/', async (req, res) => {
         }
 
         if (category) query.category = category;
-        if (search) query.name = { $regex: search, $options: 'i' };
+        if (search) {
+            const safeSearch = search.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+            query.name = { $regex: safeSearch, $options: 'i' };
+        }
 
         const stores = await Store.find(query).populate('owner', 'name email avatar').limit(50);
         res.json(stores);
