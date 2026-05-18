@@ -19,6 +19,11 @@ router.post('/', auth, async (req, res) => {
         for (const item of items) {
             const product = await Product.findById(item.product);
             if (!product) return res.status(404).json({ message: `Product ${item.product} not found` });
+            if (product.stock < item.quantity) {
+                return res.status(400).json({
+                    message: `Insufficient stock for "${product.name}". Available: ${product.stock}`
+                });
+            }
 
             orderItems.push({
                 product: product._id,
@@ -43,6 +48,11 @@ router.post('/', auth, async (req, res) => {
         });
 
         await order.save();
+        for (const item of items) {
+            await Product.findByIdAndUpdate(item.product, {
+                $inc: { stock: -item.quantity }
+            });
+        }
         res.status(201).json(order);
     } catch (err) {
         res.status(500).json({ message: 'Server error', error: err.message });
