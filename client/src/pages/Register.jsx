@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Mail, Lock, User, UserPlus, Store } from 'lucide-react';
+import { Mail, Lock, User, UserPlus, Store, Eye, EyeOff } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import './Auth.css';
 
@@ -9,6 +9,7 @@ export default function Register() {
     const [name, setName] = useState('');
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
+    const [showPassword, setShowPassword] = useState(false);
     const [role, setRole] = useState('customer');
     const [showOtp, setShowOtp] = useState(false);
     const [otp, setOtp] = useState('');
@@ -95,10 +96,15 @@ export default function Register() {
                             <label><Mail size={14} /> Email</label>
                             <input type="email" className="input-field" placeholder="your@email.com" value={email} onChange={e => setEmail(e.target.value)} required />
                         </div>
-                        <div className="input-group">
+                       <div className="input-group">
                             <label><Lock size={14} /> Password</label>
-                            <input type="password" className="input-field" placeholder="Min. 6 characters" value={password} onChange={e => setPassword(e.target.value)} required minLength={6} />
+                        <div style={{ position: 'relative' }}>
+                            <input  type={showPassword ? 'text' : 'password'}  className="input-field" style={{ width: '100%', paddingRight: '45px' }} placeholder="Min. 6 characters" value={password}  onChange={e => setPassword(e.target.value)} required minLength={6} />
+                              <button type="button" onClick={() => setShowPassword(!showPassword)} aria-label={showPassword ? 'Hide password' : 'Show password'}  style={{ position: 'absolute',right: '12px',top: '50%', transform: 'translateY(-50%)', background: 'transparent',border: 'none', cursor: 'pointer', display: 'flex',alignItems: 'center' }}  >
+                                {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+                            </button>
                         </div>
+                    </div>
                         <button type="submit" className="btn btn-primary btn-lg" disabled={loading} style={{ width: '100%' }}>
                             {loading ? 'Creating account...' : <><UserPlus size={18} /> Create Account</>}
                         </button>
