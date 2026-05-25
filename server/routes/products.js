@@ -14,10 +14,13 @@ router.get('/', async (req, res) => {
         if (category) query.category = category;
         if (store) query.store = store;
         if (featured === 'true') query.isFeatured = true;
-        if (search) query.$or = [
-            { name: { $regex: search, $options: 'i' } },
-            { description: { $regex: search, $options: 'i' } },
-        ];
+        if (search) {
+            const safeSearch = search.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+            query.$or = [
+                { name: { $regex: safeSearch, $options: 'i' } },
+                { description: { $regex: safeSearch, $options: 'i' } },
+            ];
+        }
 
         const products = await Product.find(query)
             .populate('store', 'name category')
