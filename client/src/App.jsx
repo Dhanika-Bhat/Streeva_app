@@ -1,5 +1,5 @@
 import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
-import { useLayoutEffect } from 'react';
+import { useEffect, useLayoutEffect } from 'react';
 
 // Context
 import { AuthProvider } from './context/AuthContext';
@@ -23,6 +23,7 @@ import Cart from './pages/Cart';
 import Checkout from './pages/Checkout';
 import Dashboard from './pages/Dashboard';
 import Profile from './pages/Profile';
+import ScrollToTopButton from './components/ScrollToTopButton';
 
 // Scroll to top on route change
 const ScrollToTop = () => {
@@ -37,11 +38,12 @@ const ScrollToTop = () => {
 const Layout = ({ children }) => {
   return (
     <>
-      <Navbar />
-      <main style={{ minHeight: '80vh' }}>{children}</main>
-      <ChatWidget />
-      <Footer />
-    </>
+  <Navbar />
+  <main style={{ minHeight: '80vh' }}>{children}</main>
+  <ChatWidget />
+  <ScrollToTopButton />
+  <Footer />
+</>
   );
 };
 
