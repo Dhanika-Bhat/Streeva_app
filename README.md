@@ -1,75 +1,242 @@
-# Streeva – Women Entrepreneur Platform
+# 🌸 Streeva – Women Entrepreneur Platform
 
-Streeva is a full-stack e-commerce platform designed to empower women entrepreneurs by providing a digital marketplace to showcase their products and reach a wider audience.
+A full-stack e-commerce platform built to empower **women entrepreneurs** by providing a digital marketplace where they can showcase products, connect with customers, and grow their businesses.
 
-![Streeva Platform](https://images.unsplash.com/photo-1573164713714-d95e436ab8d6?w=1200&h=600&fit=crop)
+---
 
-## 🚀 Features
+## 📖 Table of Contents
 
-- **Store Discovery**: Interactive map to find women-owned businesses near you.
-- **Marketplace**: Browse products by category (Clothing, Food, Jewelry, etc.).
-- **Entrepreneur Dashboard**: Manage products, track orders, and view revenue.
-- **AI Assistant**: Smart chatbot for product recommendations and support.
-- **Secure Auth**: JWT-based authentication with role-based access control.
+- About
+- Features
+- Screenshots
+- Tech Stack
+- Installation
+- Environment Variables
+- Running the Application
+- Demo Credentials
+- Project Structure
+- Contributing
 
-## 🛠️ Tech Stack
+---
 
-- **Frontend**: React (Vite), React Router, Lucide Icons, Framer Motion
-- **Backend**: Node.js, Express, MongoDB (Mongoose)
-- **AI**: Google Gemini API
-- **Maps**: Google Maps API (optional)
+# ✨ About
 
-## 📦 Installation
+Streeva is a modern full-stack marketplace dedicated to supporting women entrepreneurs. The platform enables sellers to create stores, manage products, and reach customers, while shoppers can discover businesses, browse products, receive AI-powered recommendations, and explore inspiring stories from women entrepreneurs.
 
-1.  **Clone the repository** (if applicable)
-2.  **Install dependencies**:
-    ```bash
-    # Install backend deps
-    cd server
-    npm install
+---
 
-    # Install frontend deps
-    cd ../client
-    npm install
-    ```
+# 🚀 Features
 
-3.  **Environment Setup**:
-    - Copy `.env.example` to `.env` in the root folder.
-    - Add your API keys (MongoDB URI, JWT Secret, Google Maps, Gemini API).
+- 🛍️ Browse products across multiple categories.
+- 🗺️ Discover women-owned businesses using an interactive map.
+- 📊 Entrepreneur dashboard for managing products and orders.
+- 🤖 AI-powered chatbot for recommendations and support.
+- 🔐 Secure JWT authentication with role-based access control.
+- 📖 Stories section highlighting inspiring women entrepreneurs.
 
-4.  **Seed Database** (Optional):
-    ```bash
-    npm run seed
-    ```
-    Creates demo data with 6 stores and 16 products.
+---
 
-## 🏃‍♂️ Running the App
+# 📸 Screenshots
 
-From the root directory, run:
+## 🏠 Home Page
+
+![Home](assets/home.png)
+
+---
+
+## 🔐 Login
+
+![Login](assets/login.png)
+
+---
+
+## 📝 Sign Up
+
+![Sign Up](assets/signup.png)
+
+---
+
+## 🛒 Marketplace
+
+![Marketplace](assets/market.png)
+
+---
+
+## 🗺️ Store Discovery
+
+![Store Discovery](assets/map.png)
+
+---
+
+## 🤖 AI Assistant
+
+![AI Assistant](assets/chatbot.png)
+
+---
+
+## 📖 Stories
+
+![Stories](assets/stories.png)
+
+---
+
+# 🛠️ Tech Stack
+
+| Category | Technologies |
+|-----------|--------------|
+| Frontend | React (Vite), React Router, Lucide Icons, Framer Motion |
+| Backend | Node.js, Express.js |
+| Database | MongoDB (Mongoose) |
+| Authentication | JWT Authentication |
+| AI | Google Gemini API |
+| Maps | Google Maps API |
+
+---
+
+# 📦 Installation
+
+### 1. Clone the Repository
+
+```bash
+git clone <repository-url>
+cd Streeva_app
+```
+
+### 2. Install Backend Dependencies
+
+```bash
+cd server
+npm install
+```
+
+### 3. Install Frontend Dependencies
+
+```bash
+cd ../client
+npm install
+```
+
+---
+
+# 🔑 Environment Variables
+
+Create a `.env` file and add the required environment variables.
+
+```env
+MONGODB_URI=
+JWT_SECRET=
+GEMINI_API_KEY=
+GOOGLE_MAPS_API_KEY=
+```
+
+---
+
+# 🌱 Seed the Database (Optional)
+
+```bash
+npm run seed
+```
+
+This command creates demo stores and products for testing.
+
+---
+
+# ▶️ Running the Application
+
+From the project root, run:
 
 ```bash
 npm run dev
 ```
 
-This will concurrently start:
-- **Frontend**: http://localhost:5173
-- **Backend**: http://localhost:5000
+The application will start on:
 
-## 🔑 Demo Credentials
+| Service | URL |
+|----------|-----|
+| Frontend | http://localhost:5173 |
+| Backend | http://localhost:5000 |
 
-**Customer Account**:
-- Email: `demo@streeva.com`
-- Password: `password123`
+---
 
-**Entrepreneur Accounts**:
-- Emails: `priya@streeva.com`, `anita@streeva.com`, `meera@streeva.com`, etc.
-- Password: `password123`
+# 🔑 Demo Credentials
 
-## 🤝 Contributing
+## 👤 Customer
 
-Built with ❤️ for women entrepreneurs.
-Created by Dhanika-Bhat and Yash
+```
+Email: demo@streeva.com
+Password: password123
+```
 
+## 🛍️ Entrepreneur
 
---
-Last Updated: 2026-04-28 18:23:58
+```
+Emails:
+priya@streeva.com
+anita@streeva.com
+meera@streeva.com
+
+Password:
+password123
+```
+
+---
+
+# 📁 Project Structure
+
+```text
+Streeva_app/
+│
+├── assets/
+│   ├── home.png
+│   ├── login.png
+│   ├── signup.png
+│   ├── market.png
+│   ├── map.png
+│   ├── chatbot.png
+│   └── stories.png
+│
+├── client/
+├── server/
+├── README.md
+├── package.json
+└── .env.example
+```
+
+---
+
+# 🤝 Contributing
+
+Contributions are welcome!
+
+1. Fork the repository.
+2. Create a new branch.
+
+```bash
+git checkout -b feature/your-feature
+```
+
+3. Commit your changes.
+
+```bash
+git commit -m "docs: improve README"
+```
+
+4. Push the branch.
+
+```bash
+git push origin feature/your-feature
+```
+
+5. Open a Pull Request.
+
+---
+
+# ❤️ Authors
+
+Built with ❤️ to support women entrepreneurs.
+
+Created by **Dhanika-Bhat** and **Yash**
+
+---
+
+_Last Updated: 2026-04-28_
