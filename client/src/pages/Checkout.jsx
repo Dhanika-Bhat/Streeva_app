@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { CreditCard, CheckCircle, Smartphone, Lock, X, Loader2 } from 'lucide-react';
@@ -29,7 +29,69 @@ export default function Checkout() {
         phone: '',
     });
 
+    const [availableCities, setAvailableCities] = useState([]);
+    const [availableStates, setAvailableStates] = useState([]);
+    const [pincodeError, setPincodeError] = useState('');
+    const [fetchingLocation, setFetchingLocation] = useState(false);
+
     const handleChange = (e) => setForm({ ...form, [e.target.name]: e.target.value });
+
+    useEffect(() => {
+        const fetchLocation = async () => {
+            const pincode = form.pincode.trim();
+            if (pincode.length === 6 && /^\d+$/.test(pincode)) {
+                setFetchingLocation(true);
+                setPincodeError('');
+                try {
+                    const response = await fetch(`https://api.postalpincode.in/pincode/${pincode}`);
+                    const data = await response.json();
+                    
+                    if (data && data[0] && data[0].Status === 'Success') {
+                        const postOffices = data[0].PostOffice;
+                        
+                        const states = [...new Set(postOffices.map(po => po.State))];
+                        // Get unique districts/names
+                        const cities = [...new Set(postOffices.map(po => po.District || po.Name))];
+                        
+                        setAvailableStates(states);
+                        setAvailableCities(cities);
+                        
+                        setForm(prev => ({
+                            ...prev,
+                            state: states.length === 1 ? states[0] : '',
+                            city: cities.length === 1 ? cities[0] : ''
+                        }));
+                    } else {
+                        setPincodeError('Invalid Pincode. Please enter a valid 6-digit pincode.');
+                        setAvailableStates([]);
+                        setAvailableCities([]);
+                        setForm(prev => ({ ...prev, state: '', city: '' }));
+                    }
+                } catch (error) {
+                    setPincodeError('Failed to fetch location. Please try again.');
+                } finally {
+                    setFetchingLocation(false);
+                }
+            } else if (pincode.length > 0) {
+                if (pincode.length > 6 || !/^\d+$/.test(pincode)) {
+                    setPincodeError('Pincode must be a 6-digit number.');
+                } else {
+                    setPincodeError('');
+                }
+                setAvailableStates([]);
+                setAvailableCities([]);
+                setForm(prev => ({ ...prev, state: '', city: '' }));
+            } else {
+                setPincodeError('');
+                setAvailableStates([]);
+                setAvailableCities([]);
+                setForm(prev => ({ ...prev, state: '', city: '' }));
+            }
+        };
+
+        const timeoutId = setTimeout(fetchLocation, 500);
+        return () => clearTimeout(timeoutId);
+    }, [form.pincode]);
 
     // Step 1: User hits "Pay & Place Order" -> Opens local modal
     const handleOpenPayment = (e) => {
@@ -101,15 +163,23 @@ export default function Checkout() {
                             </div>
                             <div className="input-group">
                                 <label>City</label>
-                                <input className="input-field" name="city" value={form.city} onChange={handleChange} required />
+                                <select className="input-field" name="city" value={form.city} onChange={handleChange} required disabled={availableCities.length === 0}>
+                                    <option value="" disabled>Select City</option>
+                                    {availableCities.map((c, i) => <option key={i} value={c}>{c}</option>)}
+                                </select>
                             </div>
                             <div className="input-group">
                                 <label>State</label>
-                                <input className="input-field" name="state" value={form.state} onChange={handleChange} required />
+                                <select className="input-field" name="state" value={form.state} onChange={handleChange} required disabled={availableStates.length === 0}>
+                                    <option value="" disabled>Select State</option>
+                                    {availableStates.map((s, i) => <option key={i} value={s}>{s}</option>)}
+                                </select>
                             </div>
                             <div className="input-group">
                                 <label>Pincode</label>
-                                <input className="input-field" name="pincode" value={form.pincode} onChange={handleChange} required />
+                                <input className="input-field" name="pincode" value={form.pincode} onChange={handleChange} maxLength="6" required />
+                                {fetchingLocation && <span style={{ color: 'var(--primary)', fontSize: '0.8rem', display: 'block', marginTop: '4px' }}>Fetching location...</span>}
+                                {pincodeError && <span style={{ color: 'red', fontSize: '0.8rem', display: 'block', marginTop: '4px' }}>{pincodeError}</span>}
                             </div>
                             <div className="input-group">
                                 <label>Phone</label>
