@@ -26,6 +26,7 @@ const orderSchema = new mongoose.Schema({
         phone: String,
     },
     store: { type: mongoose.Schema.Types.ObjectId, ref: 'Store' },
+    paymentId: { type: String, default: '' },
 }, { timestamps: true });
 
 module.exports = mongoose.model('Order', orderSchema);

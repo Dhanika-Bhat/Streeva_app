@@ -40,6 +40,7 @@ router.post('/', auth, async (req, res) => {
             totalAmount,
             shippingAddress,
             store: storeId,
+            paymentId,
         });
 
         await order.save();
