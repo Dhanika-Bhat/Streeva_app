@@ -5,6 +5,8 @@ const nodemailer = require('nodemailer');
 const User = require('../models/User');
 const { auth } = require('../middleware/auth');
 
+const ALLOWED_ROLES = ['customer', 'entrepreneur'];
+
 const router = express.Router();
 
 const sendOTP = async (email, otp) => {
@@ -60,23 +62,28 @@ router.post('/register', async (req, res) => {
         const existingUser = await User.findOne({ email });
         if (existingUser) return res.status(400).json({ message: 'User already exists' });
 
+        const safeRole = role && ALLOWED_ROLES.includes(role) ? role : 'customer';
+
         const salt = await bcrypt.genSalt(10);
         const hashedPassword = await bcrypt.hash(password, salt);
+
+        const otp = Math.floor(100000 + Math.random() * 900000).toString();
 
         const user = new User({ 
             name, 
             email, 
             password: hashedPassword, 
-            role: role || 'customer',
-            isEmailVerified: true
+            role: safeRole,
+            isEmailVerified: false,
+            otp,
+            otpExpires: new Date(Date.now() + 10 * 60 * 1000),
         });
         await user.save();
 
-        const token = jwt.sign({ id: user._id }, process.env.JWT_SECRET || 'streeva_secret_key_2024', { expiresIn: '7d' });
+        await sendOTP(email, otp);
 
         res.status(201).json({ 
-            message: 'User registered successfully',
-            token,
+            message: 'User registered successfully. Please verify your email using the OTP sent to your email.',
             user: { id: user._id, name: user.name, email: user.email, role: user.role, avatar: user.avatar }
         });
     } catch (err) {
@@ -91,10 +98,12 @@ router.post('/login', async (req, res) => {
         const user = await User.findOne({ email });
         if (!user) return res.status(400).json({ message: 'Invalid credentials' });
 
+        if (!user.isEmailVerified) {
+            return res.status(403).json({ message: 'Please verify your email before logging in.' });
+        }
+
         const isMatch = await bcrypt.compare(password, user.password);
         if (!isMatch) return res.status(400).json({ message: 'Invalid credentials' });
-
-
 
         const token = jwt.sign({ id: user._id }, process.env.JWT_SECRET || 'streeva_secret_key_2024', { expiresIn: '7d' });
 
