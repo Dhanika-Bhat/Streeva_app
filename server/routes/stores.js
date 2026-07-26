@@ -89,7 +89,13 @@ router.put('/:id', auth, entrepreneurOnly, async (req, res) => {
             return res.status(403).json({ message: 'Not authorized' });
         }
 
-        const updates = req.body;
+        const allowedFields = ['name', 'description', 'category', 'address', 'phone', 'coverImage', 'lat', 'lng'];
+        const updates = {};
+        for (const field of allowedFields) {
+            if (req.body[field] !== undefined) {
+                updates[field] = req.body[field];
+            }
+        }
         if (updates.lat && updates.lng) {
             updates.location = { type: 'Point', coordinates: [parseFloat(updates.lng), parseFloat(updates.lat)] };
             delete updates.lat;
