@@ -5,6 +5,8 @@ const nodemailer = require('nodemailer');
 const User = require('../models/User');
 const { auth } = require('../middleware/auth');
 
+const ALLOWED_ROLES = ['customer', 'entrepreneur'];
+
 const router = express.Router();
 
 const sendOTP = async (email, otp) => {
@@ -60,6 +62,8 @@ router.post('/register', async (req, res) => {
         const existingUser = await User.findOne({ email });
         if (existingUser) return res.status(400).json({ message: 'User already exists' });
 
+        const safeRole = role && ALLOWED_ROLES.includes(role) ? role : 'customer';
+
         const salt = await bcrypt.genSalt(10);
         const hashedPassword = await bcrypt.hash(password, salt);
 
@@ -67,8 +71,8 @@ router.post('/register', async (req, res) => {
             name, 
             email, 
             password: hashedPassword, 
-            role: role || 'customer',
-            isEmailVerified: true
+            role: safeRole,
+            isEmailVerified: false
         });
         await user.save();
 
