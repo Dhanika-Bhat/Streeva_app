@@ -21,7 +21,7 @@ router.get('/', async (req, res) => {
 
         const products = await Product.find(query)
             .populate('store', 'name category')
-            .limit(parseInt(limit) || 50)
+            .limit(parseInt(limit, 10) || 50)
             .sort({ createdAt: -1 });
 
         res.json(products);
