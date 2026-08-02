@@ -164,7 +164,7 @@ export default function Dashboard() {
                                     </motion.form>
                                 )}
                                 <div className="dashboard-product-list">
-                                    {products.map(p => (
+                                    {(products ?? []).map(p => (
                                         <div key={p._id} className="card dash-product-item">
                                             <img src={p.images?.[0] || 'https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=200'} alt={p.name} />
                                             <div className="dash-product-info">
