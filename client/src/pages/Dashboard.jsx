@@ -55,7 +55,7 @@ export default function Dashboard() {
     const handleCreateProduct = async (e) => {
         e.preventDefault();
         try {
-            await API.post('/products', { ...productForm, price: parseFloat(productForm.price), stock: parseInt(productForm.stock) });
+            await API.post('/products', { ...productForm, price: parseFloat(productForm.price), stock: parseInt(productForm.stock, 10) });
             setShowProductForm(false);
             setProductForm({ name: '', description: '', price: '', category: 'other', stock: '', images: [''] });
             fetchData();
@@ -73,7 +73,7 @@ export default function Dashboard() {
     const handleUpdateOrderStatus = async (orderId, status) => {
         try {
             await API.put(`/orders/${orderId}/status`, { status });
-            setOrders(prev => prev.map(o => o._id === orderId ? { ...o, status } : o));
+            setOrders(prev => (prev ?? []).map(o => o._id === orderId ? { ...o, status } : o));
         } catch (err) { alert('Error updating'); }
     };
 
