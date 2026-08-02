@@ -45,7 +45,7 @@ export default function Profile() {
                                 <Link to="/marketplace" className="btn btn-primary btn-sm" style={{ marginTop: '16px' }}>Start Shopping</Link>
                             </div>
                         ) : (
-                            orders.map(order => (
+                            (orders ?? []).map(order => (
                                 <div key={order._id} className="card order-card">
                                     <div className="order-header">
                                         <div>
