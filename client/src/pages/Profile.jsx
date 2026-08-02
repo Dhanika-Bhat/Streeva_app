@@ -74,7 +74,7 @@ export default function Profile() {
                                             return (
                                                 <div key={step} className={`tracking-step ${isActive ? 'active' : ''}`}>
                                                     <div className="tracking-dot"></div>
-                                                    <span className="tracking-label">{step.charAt(0).toUpperCase() + step.slice(1)}</span>
+                                                    <span className="tracking-label">{step[0].toUpperCase() + step.slice(1)}</span>
                                                     {idx < arr.length - 1 && <div className="tracking-line"></div>}
                                                 </div>
                                             );
