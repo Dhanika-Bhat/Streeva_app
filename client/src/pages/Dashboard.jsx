@@ -73,7 +73,7 @@ export default function Dashboard() {
     const handleUpdateOrderStatus = async (orderId, status) => {
         try {
             await API.put(`/orders/${orderId}/status`, { status });
-            setOrders(prev => prev.map(o => o._id === orderId ? { ...o, status } : o));
+            setOrders(prev => (prev ?? []).map(o => o._id === orderId ? { ...o, status } : o));
         } catch (err) { alert('Error updating'); }
     };
 
